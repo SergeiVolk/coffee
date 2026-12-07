@@ -1,0 +1,21 @@
+# Каждый микросервис — отдельный контейнер со своим файлом БД в общем томе ./data
+x-svc: &svc
+  build: .
+  restart: unless-stopped
+  volumes: [ "./data:/app/data" ]
+  environment: &env
+    DATA_DIR: /app/data
+    HOST: 0.0.0.0
+    MENU_URL: http://menu:8001
+    CUSTOMERS_URL: http://customers:8002
+    STAFF_URL: http://staff:8003
+    ORDERS_URL: http://orders:8004
+    REPORTS_URL: http://reports:8005
+
+services:
+  menu:      { <<: *svc, command: python services/menu/app.py,      environment: { <<: *env, PORT: "8001" } }
+  customers: { <<: *svc, command: python services/customers/app.py, environment: { <<: *env, PORT: "8002" } }
+  staff:     { <<: *svc, command: python services/staff/app.py,     environment: { <<: *env, PORT: "8003" } }
+  orders:    { <<: *svc, command: python services/orders/app.py,    environment: { <<: *env, PORT: "8004" }, depends_on: [menu, customers, staff] }
+  reports:   { <<: *svc, command: python services/reports/app.py,   environment: { <<: *env, PORT: "8005" }, depends_on: [orders] }
+  gateway:   { <<: *svc, command: python services/gateway/app.py,   environment: { <<: *env, PORT: "8000" }, ports: [ "8000:8000" ], depends_on: [menu, customers, staff, orders, reports] }

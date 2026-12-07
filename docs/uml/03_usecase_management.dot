@@ -1,0 +1,37 @@
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.35; ranksep=1.3; bgcolor="white"; fontname="DejaVu Sans"; pad=0.3;
+  node [fontname="DejaVu Sans", fontsize=12]; edge [fontname="DejaVu Sans", fontsize=10, arrowhead=none, color="#555555"];
+
+  label=<<b>UML Use Case: управление и аналитика</b>>; labelloc=t; fontsize=16;
+  "Менеджер смены" [label="👤 Менеджер смены", shape=box, style="rounded,filled", fillcolor="#6b4226", fontcolor=white, penwidth=0, margin="0.22,0.12"];
+  "Администратор" [label="👤 Администратор", shape=box, style="rounded,filled", fillcolor="#6b4226", fontcolor=white, penwidth=0, margin="0.22,0.12"];
+  subgraph cluster_sys { label="Система управления кофейней"; style="rounded"; color="#a8672f"; fontsize=13; penwidth=1.6;
+    "Добавить / изменить позицию меню" [label="Добавить / изменить позицию меню", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Отправить позицию в стоп-лист" [label="Отправить позицию в стоп-лист", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Изменить цену" [label="Изменить цену", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Корректировать баллы клиента" [label="Корректировать баллы клиента", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Смотреть историю клиента" [label="Смотреть историю клиента", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Назначить смену" [label="Назначить смену", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Проверить пересечение смен" [label="Проверить пересечение смен", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Принять / уволить сотрудника" [label="Принять / уволить сотрудника", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Отчёт по выручке и среднему чеку" [label="Отчёт по выручке и среднему чеку", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Отчёт по популярным позициям" [label="Отчёт по популярным позициям", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Отчёт по загрузке по часам" [label="Отчёт по загрузке по часам", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Отчёт по рабочему времени и ФОТ" [label="Отчёт по рабочему времени и ФОТ", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Найти неактивных клиентов" [label="Найти неактивных клиентов", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+  }
+  "Менеджер смены" -> "Добавить / изменить позицию меню";
+  "Менеджер смены" -> "Отправить позицию в стоп-лист";
+  "Менеджер смены" -> "Корректировать баллы клиента";
+  "Менеджер смены" -> "Смотреть историю клиента";
+  "Менеджер смены" -> "Назначить смену";
+  "Менеджер смены" -> "Отчёт по выручке и среднему чеку";
+  "Менеджер смены" -> "Отчёт по популярным позициям";
+  "Менеджер смены" -> "Отчёт по загрузке по часам";
+  "Менеджер смены" -> "Найти неактивных клиентов";
+  "Администратор" -> "Принять / уволить сотрудника";
+  "Администратор" -> "Отчёт по рабочему времени и ФОТ";
+  "Администратор" -> "Отчёт по выручке и среднему чеку";
+  "Назначить смену" -> "Проверить пересечение смен" [style=dashed, arrowhead=vee, label="«include»", color="#2b6cb0", fontcolor="#2b6cb0"];
+  "Изменить цену" -> "Добавить / изменить позицию меню" [style=dashed, arrowhead=vee, label="«extend»", color="#b7791f", fontcolor="#b7791f"];
+}

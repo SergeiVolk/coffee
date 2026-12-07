@@ -1,0 +1,35 @@
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.35; ranksep=1.3; bgcolor="white"; fontname="DejaVu Sans"; pad=0.3;
+  node [fontname="DejaVu Sans", fontsize=12]; edge [fontname="DejaVu Sans", fontsize=10, arrowhead=none, color="#555555"];
+
+  label=<<b>UML Use Case: общая диаграмма</b>>; labelloc=t; fontsize=16;
+  "Клиент" [label="👤 Клиент", shape=box, style="rounded,filled", fillcolor="#6b4226", fontcolor=white, penwidth=0, margin="0.22,0.12"];
+  "Кассир / бариста" [label="👤 Кассир / бариста", shape=box, style="rounded,filled", fillcolor="#6b4226", fontcolor=white, penwidth=0, margin="0.22,0.12"];
+  "Менеджер смены" [label="👤 Менеджер смены", shape=box, style="rounded,filled", fillcolor="#6b4226", fontcolor=white, penwidth=0, margin="0.22,0.12"];
+  "Администратор" [label="👤 Администратор", shape=box, style="rounded,filled", fillcolor="#6b4226", fontcolor=white, penwidth=0, margin="0.22,0.12"];
+  subgraph cluster_sys { label="Система управления кофейней"; style="rounded"; color="#a8672f"; fontsize=13; penwidth=1.6;
+    "Сделать заказ" [label="Сделать заказ", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Копить и тратить баллы" [label="Копить и тратить баллы", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Оформить заказ" [label="Оформить заказ", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Вести заказ по статусам" [label="Вести заказ по статусам", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Управлять меню и стоп-листом" [label="Управлять меню и стоп-листом", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Вести базу клиентов" [label="Вести базу клиентов", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Составлять график смен" [label="Составлять график смен", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Смотреть отчёты" [label="Смотреть отчёты", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Управлять сотрудниками" [label="Управлять сотрудниками", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Следить за состоянием сервисов" [label="Следить за состоянием сервисов", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+  }
+  "Клиент" -> "Сделать заказ";
+  "Клиент" -> "Копить и тратить баллы";
+  "Кассир / бариста" -> "Оформить заказ";
+  "Кассир / бариста" -> "Вести заказ по статусам";
+  "Кассир / бариста" -> "Вести базу клиентов";
+  "Менеджер смены" -> "Управлять меню и стоп-листом";
+  "Менеджер смены" -> "Составлять график смен";
+  "Менеджер смены" -> "Смотреть отчёты";
+  "Менеджер смены" -> "Вести базу клиентов";
+  "Администратор" -> "Управлять сотрудниками";
+  "Администратор" -> "Следить за состоянием сервисов";
+  "Администратор" -> "Смотреть отчёты";
+  "Сделать заказ" -> "Оформить заказ" [style=dashed, arrowhead=vee, label="«include»", color="#2b6cb0", fontcolor="#2b6cb0"];
+}

@@ -1,0 +1,38 @@
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.35; ranksep=1.3; bgcolor="white"; fontname="DejaVu Sans"; pad=0.3;
+  node [fontname="DejaVu Sans", fontsize=12]; edge [fontname="DejaVu Sans", fontsize=10, arrowhead=none, color="#555555"];
+
+  label=<<b>UML Use Case: заказ — от кассы до выдачи</b>>; labelloc=t; fontsize=16;
+  "Кассир / бариста" [label="👤 Кассир / бариста", shape=box, style="rounded,filled", fillcolor="#6b4226", fontcolor=white, penwidth=0, margin="0.22,0.12"];
+  "Клиент" [label="👤 Клиент", shape=box, style="rounded,filled", fillcolor="#6b4226", fontcolor=white, penwidth=0, margin="0.22,0.12"];
+  subgraph cluster_sys { label="Система управления кофейней"; style="rounded"; color="#a8672f"; fontsize=13; penwidth=1.6;
+    "Оформить заказ" [label="Оформить заказ", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Выбрать позиции меню" [label="Выбрать позиции меню", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Проверить доступность и цену" [label="Проверить доступность и цену", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Выбрать клиента" [label="Выбрать клиента", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Зарегистрировать нового клиента" [label="Зарегистрировать нового клиента", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Списать баллы" [label="Списать баллы", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Выбрать способ оплаты" [label="Выбрать способ оплаты", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Передать заказ в работу" [label="Передать заказ в работу", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Отметить «Готов»" [label="Отметить «Готов»", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Выдать заказ" [label="Выдать заказ", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Начислить 5% баллов" [label="Начислить 5% баллов", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Отменить заказ" [label="Отменить заказ", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+    "Вернуть списанные баллы" [label="Вернуть списанные баллы", shape=ellipse, style=filled, fillcolor="#f7ecdd", color="#a8672f", margin="0.18,0.08"];
+  }
+  "Кассир / бариста" -> "Оформить заказ";
+  "Кассир / бариста" -> "Передать заказ в работу";
+  "Кассир / бариста" -> "Отметить «Готов»";
+  "Кассир / бариста" -> "Выдать заказ";
+  "Кассир / бариста" -> "Отменить заказ";
+  "Клиент" -> "Выбрать клиента";
+  "Клиент" -> "Списать баллы";
+  "Оформить заказ" -> "Выбрать позиции меню" [style=dashed, arrowhead=vee, label="«include»", color="#2b6cb0", fontcolor="#2b6cb0"];
+  "Выбрать позиции меню" -> "Проверить доступность и цену" [style=dashed, arrowhead=vee, label="«include»", color="#2b6cb0", fontcolor="#2b6cb0"];
+  "Оформить заказ" -> "Выбрать способ оплаты" [style=dashed, arrowhead=vee, label="«include»", color="#2b6cb0", fontcolor="#2b6cb0"];
+  "Выдать заказ" -> "Начислить 5% баллов" [style=dashed, arrowhead=vee, label="«include»", color="#2b6cb0", fontcolor="#2b6cb0"];
+  "Отменить заказ" -> "Вернуть списанные баллы" [style=dashed, arrowhead=vee, label="«include»", color="#2b6cb0", fontcolor="#2b6cb0"];
+  "Выбрать клиента" -> "Оформить заказ" [style=dashed, arrowhead=vee, label="«extend»", color="#b7791f", fontcolor="#b7791f"];
+  "Списать баллы" -> "Выбрать клиента" [style=dashed, arrowhead=vee, label="«extend»", color="#b7791f", fontcolor="#b7791f"];
+  "Зарегистрировать нового клиента" -> "Выбрать клиента" [style=dashed, arrowhead=vee, label="«extend»", color="#b7791f", fontcolor="#b7791f"];
+}
